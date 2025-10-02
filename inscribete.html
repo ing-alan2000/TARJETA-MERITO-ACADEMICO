@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción - Grupo Educativo Unity</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef, #ffffff);
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header con logo */
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            max-width: 250px;
+            filter: brightness(1.5) drop-shadow(0 0 15px rgba(255, 255, 255, 0.7));
+            animation: logoGlow 3s infinite alternate;
+        }
+
+        /* Contenido principal */
+        .main-content {
+            display: flex;
+            flex: 1;
+            gap: 40px;
+            margin-top: 20px;
+            position: relative;
+            align-items: flex-start;
+        }
+
+        .instructions {
+            flex: 1;
+            background: rgba(10, 26, 58, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .instructions h2 {
+            color: #0a1a3a;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #4d94ff;
+            padding-bottom: 10px;
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            background-color: rgba(77, 148, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #4d94ff;
+        }
+
+        /* Formulario */
+        .form-container {
+            flex: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 5;
+        }
+
+        .form-title {
+            color: #0a1a3a;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #0a1a3a;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5ee;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #4d94ff;
+            box-shadow: 0 0 0 3px rgba(77, 148, 255, 0.2);
+            outline: none;
+        }
+
+        .form-group input.error {
+            border-color: #e74c3c;
+        }
+
+        .form-group input.valid {
+            border-color: #2ecc71;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group input {
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        .checkbox-group label {
+            font-weight: normal;
+            line-height: 1.5;
+        }
+
+        .privacy-notice {
+            background: rgba(10, 26, 58, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4d94ff, #1a5cad);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(77, 148, 255, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(77, 148, 255, 0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Modal de felicitaciones CON CHICA PROMOTORA */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: modalEntrance 0.5s ease-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .modal-titles {
+            flex: 1;
+            text-align: left;
+        }
+
+        .modal-title {
+            color: #0a1a3a;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-message {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .promotora-modal {
+            max-width: 200px;
+            height: auto;
+            animation: promotoraEntrance 1s ease-out forwards;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+        }
+
+        .scholarship-percentage {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #2ecc71;
+            margin: 20px 0;
+            text-shadow: 0 0 15px rgba(46, 204, 113, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+            margin-top: 20px;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.6);
+        }
+
+        /* Pantalla de carga */
+        .loading-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a1a3a, #1a3a6c);
+            z-index: 2000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .loading-lion {
+            max-width: 200px;
+            margin-bottom: 30px;
+            animation: lionFloat 3s infinite ease-in-out;
+        }
+
+        .loading-circle {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #4d94ff;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        .loading-message {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            height: 30px;
+        }
+
+        .whatsapp-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a1a3a, #1a3a6c);
+            z-index: 2000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .whatsapp-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .whatsapp-message {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Animaciones */
+        @keyframes logoGlow {
+            0% {
+                filter: brightness(1.5) drop-shadow(0 0 15px rgba(255, 255, 255, 0.7));
+            }
+            100% {
+                filter: brightness(1.5) drop-shadow(0 0 25px rgba(255, 255, 255, 0.9));
+            }
+        }
+
+        @keyframes promotoraEntrance {
+            0% {
+                transform: translateX(50px) scale(0.8);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes modalEntrance {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes lionFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .modal-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .modal-titles {
+                text-align: center;
+            }
+            
+            .promotora-modal {
+                max-width: 150px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .instructions, .form-container {
+                padding: 20px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+            
+            .modal-title {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                max-width: 200px;
+            }
+            
+            .scholarship-percentage {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-container">
+                <img src="img/logo.png" alt="Logo Grupo Educativo Unity" class="logo">
+            </div>
+        </div>
+
+        <!-- Contenido Principal -->
+        <div class="main-content">
+            <!-- Instrucciones -->
+            <div class="instructions">
+                <h2>Instrucciones para completar tu inscripción</h2>
+                <ol>
+                    <li>Completa todos los campos del formulario con información verídica.</li>
+                    <li>Asegúrate de que tu CURP sea correcta, ya que es obligatoria para el proceso.</li>
+                    <li>Ingresa tu promedio actual tal como aparece en tu constancia de calificaciones.</li>
+                    <li>Sube tu constancia de calificaciones a Google Drive y comparte el enlace.</li>
+                    <li>Verifica que tu correo electrónico y teléfono sean correctos para contactarte.</li>
+                    <li>Lee y acepta el aviso de privacidad antes de enviar tu información.</li>
+                </ol>
+                
+                <div class="highlight">
+                    <strong>Nota:</strong> Tu promedio determinará el porcentaje de beca que recibirás:
+                    <ul>
+                        <li>9.0 a 10.0: 60% de beca</li>
+                        <li>8.5 a 8.9: 40% de beca</li>
+                        <li>8.0 a 8.4: 20% de beca</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Formulario -->
+            <div class="form-container">
+                <h2 class="form-title">Formulario de Inscripción</h2>
+                <form id="inscription-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                        <div class="error-message" id="nombre-error">Por favor ingresa tu nombre completo</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="curp">CURP *</label>
+                        <input type="text" id="curp" name="curp" required maxlength="18">
+                        <div class="error-message" id="curp-error">La CURP debe tener 18 caracteres</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="escuela">Escuela *</label>
+                        <input type="text" id="escuela" name="escuela" required>
+                        <div class="error-message" id="escuela-error">Por favor ingresa tu escuela</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="grupo">Grupo *</label>
+                        <input type="text" id="grupo" name="grupo" required>
+                        <div class="error-message" id="grupo-error">Por favor ingresa tu grupo</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="promedio">Promedio actual *</label>
+                        <input type="number" id="promedio" name="promedio" min="0" max="10" step="0.1" required>
+                        <div class="error-message" id="promedio-error">El promedio debe estar entre 0 y 10</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="correo">Correo electrónico *</label>
+                        <input type="email" id="correo" name="correo" required>
+                        <div class="error-message" id="correo-error">Por favor ingresa un correo válido</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono (10 dígitos) *</label>
+                        <input type="tel" id="telefono" name="telefono" required maxlength="10">
+                        <div class="error-message" id="telefono-error">El teléfono debe tener 10 dígitos</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="enlace">Enlace a constancia de calificaciones (Google Drive) *</label>
+                        <input type="url" id="enlace" name="enlace" required>
+                        <div class="error-message" id="enlace-error">Por favor ingresa un enlace válido</div>
+                    </div>
+
+                    <div class="privacy-notice">
+                        <strong>Aviso de Privacidad</strong><br>
+                        Grupo Educativo Unity es responsable del tratamiento de sus datos personales.
+                        Los datos personales recabados a través del formulario de activación de la tarjeta de beca —como nombre, matrícula, correo electrónico, teléfono, promedio escolar y documentos comprobatorios— serán utilizados únicamente para las siguientes finalidades:
+                        Verificar la identidad y desempeño académico del alumno.
+                        Procesar y validar la asignación de la beca educativa.
+                        Mantener comunicación respecto a beneficios, avisos y requisitos relacionados con la beca.
+                        Cumplir con disposiciones legales aplicables en materia educativa y administrativa.
+                        Sus datos serán tratados con estricta confidencialidad y no serán compartidos con terceros, salvo que exista una obligación legal.
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="privacidad" name="privacidad" required>
+                        <label for="privacidad">He leído y acepto el aviso de privacidad *</label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Enviar Solicitud de Beca</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Felicitaciones CON CHICA PROMOTORA -->
+    <div class="modal" id="congrats-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-titles">
+                    <h2 class="modal-title">¡Felicidades!</h2>
+                    <p class="modal-message">Has obtenido la beca educativa de Grupo Educativo Unity</p>
+                </div>
+                <img src="img/promotora.png" alt="Promotora" class="promotora-modal">
+            </div>
+            
+            <div class="scholarship-percentage" id="scholarship-percentage">60%</div>
+            <p class="modal-message">Tu solicitud ha sido aprobada. Continúa con el proceso para finalizar tu inscripción.</p>
+            <button class="modal-btn" id="continue-modal-btn">Continuar</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Carga -->
+    <div class="loading-screen" id="loading-screen">
+        <img src="img/leon.png" alt="León" class="loading-lion">
+        <div class="loading-circle"></div>
+        <div class="loading-message" id="loading-message">Por favor espere...</div>
+    </div>
+
+    <!-- Pantalla de WhatsApp -->
+    <div class="whatsapp-screen" id="whatsapp-screen">
+        <h2 class="whatsapp-title">¡Listo para ser parte de los nuevos líderes de Unity!</h2>
+        <p class="whatsapp-message">Tu información ha sido procesada exitosamente. Ahora envía tus datos por WhatsApp para completar la verificación.</p>
+        <a href="#" class="whatsapp-btn" id="whatsapp-btn">Enviar información por WhatsApp</a>
+    </div>
+
+    <script>
+        // Variables globales
+        let scholarshipPercentage = 0;
+        let studentData = {};
+
+        // Función para validar CURP
+        function validateCURP(curp) {
+            const curpRegex = /^[A-Z]{4}\d{6}[A-Z]{6}[A-Z0-9]{2}$/;
+            return curpRegex.test(curp.toUpperCase());
+        }
+
+        // Función para validar teléfono
+        function validatePhone(phone) {
+            const phoneRegex = /^\d{10}$/;
+            return phoneRegex.test(phone);
+        }
+
+        // Función para validar promedio y calcular beca
+        function validatePromedio(promedio) {
+            const numPromedio = parseFloat(promedio);
+            
+            if (isNaN(numPromedio) || numPromedio < 0 || numPromedio > 10) {
+                return false;
+            }
+            
+            // Calcular porcentaje de beca
+            if (numPromedio >= 9.0) {
+                scholarshipPercentage = 60;
+            } else if (numPromedio >= 8.5) {
+                scholarshipPercentage = 40;
+            } else if (numPromedio >= 8.0) {
+                scholarshipPercentage = 20;
+            } else {
+                scholarshipPercentage = 0;
+            }
+            
+            return true;
+        }
+
+        // Función para generar matrícula corregida
+        function generateMatricula(nombre) {
+            const now = new Date();
+            const datePart = now.getDate().toString().padStart(2, '0') + 
+                            (now.getMonth() + 1).toString().padStart(2, '0') + 
+                            now.getFullYear().toString().slice(2);
+            
+            // Obtener iniciales del nombre (primera letra de cada parte)
+            const nameParts = nombre.trim().toUpperCase().split(' ');
+            let initials = '';
+            
+            // Tomar la primera letra de cada parte del nombre (máximo 3)
+            for (let i = 0; i < Math.min(nameParts.length, 3); i++) {
+                if (nameParts[i].length > 0) {
+                    initials += nameParts[i].charAt(0);
+                }
+            }
+            
+            // Si no hay suficientes partes, completar con X
+            while (initials.length < 3) {
+                initials += 'X';
+            }
+            
+            return datePart + initials;
+        }
+
+        // Función para mostrar mensajes de carga
+        function showLoadingMessages() {
+            const messages = [
+                "Por favor espere...",
+                "Encriptando información",
+                "Cargando servidores de Grupo Educativo Unity"
+            ];
+            
+            const messageElement = document.getElementById('loading-message');
+            let currentMessage = 0;
+            
+            const messageInterval = setInterval(() => {
+                messageElement.textContent = messages[currentMessage];
+                currentMessage++;
+                
+                if (currentMessage >= messages.length) {
+                    clearInterval(messageInterval);
+                    
+                    // Mostrar pantalla de WhatsApp después de los mensajes
+                    setTimeout(() => {
+                        document.getElementById('loading-screen').style.display = 'none';
+                        document.getElementById('whatsapp-screen').style.display = 'flex';
+                    }, 1000);
+                }
+            }, 2000);
+        }
+
+        // Configurar el formulario
+        document.getElementById('inscription-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Obtener valores del formulario
+            const nombre = document.getElementById('nombre').value;
+            const curp = document.getElementById('curp').value;
+            const escuela = document.getElementById('escuela').value;
+            const grupo = document.getElementById('grupo').value;
+            const promedio = document.getElementById('promedio').value;
+            const correo = document.getElementById('correo').value;
+            const telefono = document.getElementById('telefono').value;
+            const enlace = document.getElementById('enlace').value;
+            const privacidad = document.getElementById('privacidad').checked;
+            
+            // Validar campos
+            let isValid = true;
+            
+            if (nombre.trim() === '') {
+                document.getElementById('nombre-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('nombre-error').style.display = 'none';
+            }
+            
+            if (!validateCURP(curp)) {
+                document.getElementById('curp-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('curp-error').style.display = 'none';
+            }
+            
+            if (escuela.trim() === '') {
+                document.getElementById('escuela-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('escuela-error').style.display = 'none';
+            }
+            
+            if (grupo.trim() === '') {
+                document.getElementById('grupo-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('grupo-error').style.display = 'none';
+            }
+            
+            if (!validatePromedio(promedio)) {
+                document.getElementById('promedio-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('promedio-error').style.display = 'none';
+            }
+            
+            if (correo.trim() === '' || !correo.includes('@')) {
+                document.getElementById('correo-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('correo-error').style.display = 'none';
+            }
+            
+            if (!validatePhone(telefono)) {
+                document.getElementById('telefono-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('telefono-error').style.display = 'none';
+            }
+            
+            if (enlace.trim() === '' || !enlace.includes('drive.google.com')) {
+                document.getElementById('enlace-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('enlace-error').style.display = 'none';
+            }
+            
+            if (!privacidad) {
+                alert('Debes aceptar el aviso de privacidad para continuar');
+                isValid = false;
+            }
+            
+            // Si todo es válido, mostrar modal de felicitaciones
+            if (isValid) {
+                // Guardar datos del estudiante
+                studentData = {
+                    nombre,
+                    curp,
+                    escuela,
+                    grupo,
+                    promedio,
+                    correo,
+                    telefono,
+                    enlace,
+                    matricula: generateMatricula(nombre)
+                };
+                
+                // Mostrar porcentaje de beca en el modal
+                document.getElementById('scholarship-percentage').textContent = scholarshipPercentage + '%';
+                
+                // Mostrar modal
+                document.getElementById('congrats-modal').style.display = 'flex';
+            }
+        });
+
+        // Configurar botón del modal
+        document.getElementById('continue-modal-btn').addEventListener('click', function() {
+            document.getElementById('congrats-modal').style.display = 'none';
+            document.getElementById('loading-screen').style.display = 'flex';
+            showLoadingMessages();
+        });
+
+        // Configurar botón de WhatsApp
+        document.getElementById('whatsapp-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Crear mensaje para WhatsApp
+            const message = `¡Hola! Mi información para la beca de Grupo Educativo Unity:\n\n` +
+                           `*Nombre:* ${studentData.nombre}\n` +
+                           `*CURP:* ${studentData.curp}\n` +
+                           `*Escuela:* ${studentData.escuela}\n` +
+                           `*Grupo:* ${studentData.grupo}\n` +
+                           `*Promedio:* ${studentData.promedio}\n` +
+                           `*Porcentaje de Beca:* ${scholarshipPercentage}%\n` +
+                           `*Correo:* ${studentData.correo}\n` +
+                           `*Teléfono:* ${studentData.telefono}\n` +
+                           `*Matrícula:* ${studentData.matricula}\n` +
+                           `*Enlace a constancia:* ${studentData.enlace}\n\n` +
+                           `Espero su respuesta. ¡Gracias!`;
+            
+            // Codificar mensaje para URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Crear enlace de WhatsApp
+            const whatsappURL = `https://wa.me/527223364562?text=${encodedMessage}`;
+            
+            // Abrir WhatsApp
+            window.open(whatsappURL, '_blank');
+        });
+
+        // Validación en tiempo real
+        document.getElementById('curp').addEventListener('input', function() {
+            if (validateCURP(this.value)) {
+                this.classList.remove('error');
+                this.classList.add('valid');
+            } else {
+                this.classList.remove('valid');
+                this.classList.add('error');
+            }
+        });
+
+        document.getElementById('telefono').addEventListener('input', function() {
+            if (validatePhone(this.value)) {
+                this.classList.remove('error');
+                this.classList.add('valid');
+            } else {
+                this.classList.remove('valid');
+                this.classList.add('error');
+            }
+        });
+
+        document.getElementById('promedio').addEventListener('input', function() {
+            if (validatePromedio(this.value)) {
+                this.classList.remove('error');
+                this.classList.add('valid');
+            } else {
+                this.classList.remove('valid');
+                this.classList.add('error');
+            }
+        });
+    </script>
+</body>
+</html>

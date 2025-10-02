@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Tarjeta Escaneada Correctamente!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1a3a, #1a3a6c, #2a5a9c);
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+            perspective: 1000px;
+        }
+
+        /* FASE 1 - LEÓN */
+        #phase-1 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a1a3a, #1a3a6c);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1.5s ease-out;
+        }
+
+        .lion-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin-bottom: 30px;
+            transform-style: preserve-3d;
+            animation: lionApproach 10s ease-out forwards;
+        }
+
+        .lion-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: 
+                brightness(1.2) 
+                contrast(1.1)
+                drop-shadow(0 0 20px rgba(100, 150, 255, 0.5));
+            transform: translateZ(0);
+        }
+
+        .lion-light {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(100, 150, 255, 0.3), transparent 60%);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            animation: lightPulse 4s infinite alternate;
+        }
+
+        .phase-1-text {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 15px #4d94ff,
+                0 0 20px #4d94ff,
+                0 0 25px #4d94ff;
+            animation: textGlow 3s infinite alternate;
+            transform: translateZ(30px);
+            letter-spacing: 3px;
+            opacity: 0;
+            animation: textEntrance 2s 2s forwards, textGlow 3s 4s infinite alternate;
+        }
+
+        /* FASE 2 - TARJETA ESCANEADA */
+        #phase-2 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a1a3a, #1a3a6c, #2a5a9c);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease-out;
+        }
+
+        .phase-2-text {
+            font-size: 3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 15px #4d94ff,
+                0 0 20px #4d94ff;
+            animation: textGlow 3s infinite alternate;
+            transform: translateZ(30px);
+            letter-spacing: 3px;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: textEntrance 1.5s forwards, textGlow 3s 1.5s infinite alternate;
+        }
+
+        .tarjeta-container {
+            position: relative;
+            width: 400px;
+            height: 250px;
+            transform-style: preserve-3d;
+            transform: translateX(100vw) rotateY(180deg);
+            transition: transform 2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            opacity: 0;
+        }
+
+        .tarjeta-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 
+                0 0 20px rgba(42, 90, 156, 0.8),
+                0 10px 20px rgba(0, 0, 0, 0.5);
+            transform: translateZ(20px);
+        }
+
+        .tarjeta-glow {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(77, 148, 255, 0.4), transparent 70%);
+            border-radius: 20px;
+            filter: blur(10px);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        /* FASE 3 - BIENVENIDA */
+        #phase-3 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a1a3a, #1a3a6c, #2a5a9c);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 80;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease-out;
+        }
+
+        .phase-3-text {
+            font-size: 4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 15px #1dd1a1,
+                0 0 20px #1dd1a1;
+            animation: textGlow 3s infinite alternate;
+            transform: translateZ(30px);
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: textEntrance 1.5s forwards, textGlow 3s 1.5s infinite alternate;
+        }
+
+        .leader-name {
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 15px #4d94ff,
+                0 0 20px #4d94ff;
+            animation: pulse 2s infinite;
+            transform: translateZ(20px);
+            opacity: 0;
+            animation: textEntrance 1.5s 0.5s forwards, pulse 2s 2s infinite;
+            margin-bottom: 40px;
+        }
+
+        .continue-btn {
+            background: linear-gradient(135deg, #ff3333, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 51, 51, 0.7);
+            transform: translateZ(20px);
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 1s 2s forwards, pulse 1.5s 3s infinite;
+        }
+
+        .continue-btn:hover {
+            transform: translateZ(20px) scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 51, 51, 0.9);
+        }
+
+        /* PANTALLA DE CARGA FINAL */
+        #final-loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a1a3a, #1a3a6c);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease-out;
+        }
+
+        .final-lion-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin-bottom: 30px;
+            transform-style: preserve-3d;
+        }
+
+        .final-lion-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: 
+                brightness(1.2) 
+                contrast(1.1)
+                drop-shadow(0 0 20px rgba(100, 150, 255, 0.5));
+            transform: translateZ(0);
+        }
+
+        .loading-circle {
+            width: 80px;
+            height: 80px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top: 5px solid #4d94ff;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        .loading-message {
+            font-size: 1.5rem;
+            color: #a3c6ff;
+            height: 30px;
+            opacity: 0;
+            animation: messageFade 3s infinite;
+        }
+
+        /* Globos 3D Mejorados */
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 70px;
+            border-radius: 50%;
+            animation: float3d 18s infinite ease-in-out;
+            z-index: 1;
+            filter: 
+                drop-shadow(0 5px 8px rgba(0, 0, 0, 0.3))
+                brightness(1.1);
+            transform-style: preserve-3d;
+            opacity: 0;
+        }
+
+        .balloon:before {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 80px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), transparent);
+            top: 70px;
+            left: 29px;
+            transform: translateZ(-5px) rotateX(20deg);
+        }
+
+        .balloon:after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            top: 15px;
+            left: 20px;
+            transform: translateZ(5px);
+            filter: blur(2px);
+        }
+
+        /* Confeti 3D */
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            animation: confettiFall3d 8s linear infinite;
+            z-index: 1;
+            border-radius: 2px;
+            transform-style: preserve-3d;
+            opacity: 0;
+        }
+
+        /* Partículas de luz */
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: particleFloat 12s infinite linear;
+            filter: blur(1px);
+            transform-style: preserve-3d;
+            opacity: 0;
+        }
+
+        /* Animaciones */
+        @keyframes lionApproach {
+            0% {
+                transform: translateZ(-500px) scale(0.3);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            80% {
+                transform: translateZ(50px) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateZ(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes lightPulse {
+            0% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(0.9);
+            }
+            100% {
+                opacity: 0.6;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        @keyframes textEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) translateZ(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) translateZ(30px);
+            }
+        }
+
+        @keyframes textGlow {
+            0% {
+                text-shadow: 
+                    0 0 5px #fff,
+                    0 0 10px #fff,
+                    0 0 15px currentColor,
+                    0 0 20px currentColor;
+            }
+            100% {
+                text-shadow: 
+                    0 0 2px #fff,
+                    0 0 5px #fff,
+                    0 0 10px currentColor,
+                    0 0 15px currentColor;
+            }
+        }
+
+        @keyframes float3d {
+            0% {
+                transform: translateY(100vh) translateZ(100px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateZ(-100px) rotateX(360deg) rotateY(180deg) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes confettiFall3d {
+            0% {
+                transform: translateY(-100px) translateZ(50px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateZ(-50px) rotateX(360deg) rotateY(180deg) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) translateZ(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) translateZ(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1) translateZ(20px);
+            }
+            50% {
+                transform: scale(1.05) translateZ(25px);
+            }
+        }
+
+        @keyframes tarjetaEntrance {
+            0% {
+                transform: translateX(100vw) rotateY(180deg);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0) rotateY(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes messageFade {
+            0%, 30% {
+                opacity: 0;
+            }
+            35%, 65% {
+                opacity: 1;
+            }
+            70%, 100% {
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .lion-container {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .phase-1-text, .phase-2-text {
+                font-size: 2rem;
+            }
+            
+            .phase-3-text {
+                font-size: 2.5rem;
+            }
+            
+            .tarjeta-container {
+                width: 300px;
+                height: 200px;
+            }
+            
+            .leader-name {
+                font-size: 1.8rem;
+            }
+            
+            .final-lion-container {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- FASE 1 - LEÓN -->
+    <div id="phase-1">
+        <div class="lion-container">
+            <div class="lion-light"></div>
+            <img src="img/leon.png" alt="León" class="lion-img">
+        </div>
+        <div class="phase-1-text">Activando Tarjeta</div>
+    </div>
+
+    <!-- FASE 2 - TARJETA ESCANEADA -->
+    <div id="phase-2">
+        <div class="phase-2-text">¡Has escaneado correctamente la tarjeta mérito académico!</div>
+        <div class="tarjeta-container">
+            <div class="tarjeta-glow"></div>
+            <img src="img/tarjeta.png" alt="Tarjeta de Mérito Académico" class="tarjeta-img">
+        </div>
+    </div>
+
+    <!-- FASE 3 - BIENVENIDA -->
+    <div id="phase-3">
+        <div class="phase-3-text">¡Bienvenido Líder!</div>
+        <div class="leader-name">Has sido seleccionado para formar parte del equipo Líderes UNITY</div>
+        <button class="continue-btn" id="continue-btn">PRESIONA PARA CONTINUAR</button>
+    </div>
+
+    <!-- PANTALLA DE CARGA FINAL -->
+    <div id="final-loading">
+        <div class="final-lion-container">
+            <img src="img/leon.png" alt="León" class="final-lion-img">
+        </div>
+        <div class="loading-circle"></div>
+        <div class="loading-message" id="loading-message">Por favor espere...</div>
+    </div>
+
+    <script>
+        // Colores para globos, confeti y partículas
+        const balloonColors = [
+            '#ff6b6b', '#48dbfb', '#1dd1a1', '#feca57', 
+            '#ff9ff3', '#54a0ff', '#5f27cd', '#00d2d3',
+            '#ff9f43', '#ee5253', '#0abde3', '#10ac84'
+        ];
+        
+        const confettiColors = [
+            '#f1c40f', '#e74c3c', '#9b59b6', '#3498db', 
+            '#2ecc71', '#e67e22', '#1abc9c', '#d35400',
+            '#c0392b', '#8e44ad', '#2980b9', '#27ae60'
+        ];
+
+        // Crear globos 3D
+        function createBalloons(count = 25, delayMultiplier = 1) {
+            for (let i = 0; i < count; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                
+                // Posición aleatoria
+                const left = Math.random() * 100;
+                const delay = Math.random() * 10 * delayMultiplier;
+                const duration = 15 + Math.random() * 10;
+                
+                // Color aleatorio
+                const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+                balloon.style.backgroundColor = color;
+                
+                // Aplicar estilos
+                balloon.style.left = `${left}vw`;
+                balloon.style.animationDelay = `${delay}s`;
+                balloon.style.animationDuration = `${duration}s`;
+                balloon.style.animation = `float3d ${duration}s ${delay}s infinite ease-in-out, fadeIn 1s ${delay}s forwards`;
+                
+                document.body.appendChild(balloon);
+            }
+        }
+        
+        // Crear confeti 3D
+        function createConfetti(count = 60, delayMultiplier = 1) {
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Posición aleatoria
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5 * delayMultiplier;
+                const duration = 6 + Math.random() * 6;
+                
+                // Color aleatorio
+                const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                confetti.style.backgroundColor = color;
+                
+                // Tamaño aleatorio
+                const size = 6 + Math.random() * 10;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                
+                // Forma aleatoria (cuadrado o círculo)
+                if (Math.random() > 0.5) {
+                    confetti.style.borderRadius = '50%';
+                }
+                
+                // Aplicar estilos
+                confetti.style.left = `${left}vw`;
+                confetti.style.animationDelay = `${delay}s`;
+                confetti.style.animationDuration = `${duration}s`;
+                confetti.style.animation = `confettiFall3d ${duration}s ${delay}s infinite linear, fadeIn 0.5s ${delay}s forwards`;
+                
+                document.body.appendChild(confetti);
+            }
+        }
+        
+        // Crear partículas de luz
+        function createParticles(count = 30, delayMultiplier = 1) {
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Posición aleatoria
+                const left = Math.random() * 100;
+                const delay = Math.random() * 8 * delayMultiplier;
+                const duration = 10 + Math.random() * 8;
+                
+                // Aplicar estilos
+                particle.style.left = `${left}vw`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animation = `particleFloat ${duration}s ${delay}s infinite linear, fadeIn 0.5s ${delay}s forwards`;
+                
+                document.body.appendChild(particle);
+            }
+        }
+        
+        // Función para mostrar mensajes de carga
+        function showLoadingMessages() {
+            const messages = [
+                "Por favor espere...",
+                "Conectando servidores de Grupo educativo Unity",
+                "Conexión establecida"
+            ];
+            
+            const messageElement = document.getElementById('loading-message');
+            let currentMessage = 0;
+            
+            const messageInterval = setInterval(() => {
+                messageElement.textContent = messages[currentMessage];
+                currentMessage++;
+                
+                if (currentMessage >= messages.length) {
+                    clearInterval(messageInterval);
+                    
+                    // Redireccionar después del último mensaje
+                    setTimeout(() => {
+                        window.location.href = "inscribete.html";
+                    }, 1000);
+                }
+            }, 2000);
+        }
+        
+        // Transición entre fases
+        function startPhaseTransition() {
+            // Fase 1 - León (10 segundos)
+            setTimeout(() => {
+                const phase1 = document.getElementById('phase-1');
+                const phase2 = document.getElementById('phase-2');
+                
+                phase1.style.opacity = '0';
+                
+                setTimeout(() => {
+                    phase1.style.display = 'none';
+                    phase2.style.opacity = '1';
+                    phase2.style.pointerEvents = 'all';
+                    
+                    // Animar entrada de la tarjeta
+                    const tarjetaContainer = document.querySelector('.tarjeta-container');
+                    const tarjetaGlow = document.querySelector('.tarjeta-glow');
+                    
+                    setTimeout(() => {
+                        tarjetaContainer.style.animation = 'tarjetaEntrance 2s forwards';
+                        
+                        setTimeout(() => {
+                            tarjetaGlow.style.opacity = '1';
+                            createBalloons(15, 0.5);
+                            createConfetti(40, 0.5);
+                            createParticles(20, 0.5);
+                        }, 1500);
+                    }, 500);
+                    
+                    // Transición a Fase 3 después de 5 segundos
+                    setTimeout(() => {
+                        const phase3 = document.getElementById('phase-3');
+                        
+                        phase2.style.opacity = '0';
+                        phase2.style.pointerEvents = 'none';
+                        
+                        setTimeout(() => {
+                            phase2.style.display = 'none';
+                            phase3.style.opacity = '1';
+                            phase3.style.pointerEvents = 'all';
+                            
+                            // Agregar más globos y confeti para la fase final
+                            createBalloons(20, 0.3);
+                            createConfetti(50, 0.3);
+                            createParticles(25, 0.3);
+                        }, 1500);
+                    }, 5000);
+                    
+                }, 1500);
+            }, 10000); // 10 segundos para la fase del león
+        }
+        
+        // Inicializar animaciones
+        window.onload = function() {
+            startPhaseTransition();
+            
+            // Configurar el botón de continuar
+            document.getElementById('continue-btn').addEventListener('click', function() {
+                const phase3 = document.getElementById('phase-3');
+                const finalLoading = document.getElementById('final-loading');
+                
+                phase3.style.opacity = '0';
+                phase3.style.pointerEvents = 'none';
+                
+                setTimeout(() => {
+                    phase3.style.display = 'none';
+                    finalLoading.style.opacity = '1';
+                    finalLoading.style.pointerEvents = 'all';
+                    
+                    // Iniciar mensajes de carga
+                    showLoadingMessages();
+                }, 1000);
+            });
+        };
+    </script>
+</body>
+</html>
